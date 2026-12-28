@@ -1,63 +1,120 @@
-const express = require("express");
-const mongoose = require("mongoose");
-const cors = require("cors");
-require("dotenv").config(); // Ensure .env is loaded
 
-const Comment = require("./models/Comment");
+const BACKEND_URL = "https://portfolio-vaibhav-jhaldiyalw.onrender.com";
 
-const app = express();
-app.use(express.json());
+app.get("/health", (req, res) => {
+    res.json({
+        status: "Backend running",
+        database: mongoose.connection.readyState === 1
+            ? "Connected"
+            : "Disconnected"
+    });
+});
 
-const FRONTEND_URL = process.env.FRONTEND_URL?.replace(/\/$/, "");
+// Load all comments
+async function loadComments() {
+    const commentList = document.getElementById("commentList");
 
-app.use(cors({
-    origin: FRONTEND_URL
-}));
-
-// Debugging: Check if MONGO_URI is loaded
-console.log("🔍 MONGO_URI:", process.env.MONGO_URI);
-
-// Connect to MongoDB
-mongoose
-  .connect(process.env.MONGO_URI)
-  .then(() => console.log("✅ MongoDB Connected"))
-  .catch((err) => {
-    console.error("❌ MongoDB Connection Error:", err);
-    process.exit(1);
-  });
-
-// API Route to Add a Comment
-app.post("/api/comments", async (req, res) => {
-  try {
-    const { text } = req.body;
-
-    // Validate text input
-    if (!text || text.trim() === "") {
-      return res.status(400).json({ error: "Comment text cannot be empty." });
+    if (!commentList) {
+        console.error("Comment list element not found!");
+        return;
     }
 
-    const newComment = new Comment({ text: text.trim() });
-    await newComment.save();
+    commentList.innerHTML = "<li>Loading comments...</li>";
 
-    res.status(201).json({ message: "✅ Comment added!", comment: newComment });
-  } catch (err) {
-    console.error("❌ Error adding comment:", err);
-    res.status(500).json({ error: "Internal server error." });
-  }
+    try {
+        const response = await fetch(`${BACKEND_URL}/api/comments`);
+
+        if (!response.ok) {
+            throw new Error(`Server returned ${response.status}`);
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid comments response");
+        }
+
+        commentList.innerHTML = "";
+
+        if (data.length === 0) {
+            commentList.innerHTML =
+                "<li>No comments yet. Be the first to comment!</li>";
+            return;
+        }
+
+        data.forEach(comment => {
+            const li = document.createElement("li");
+            li.classList.add("comment");
+
+            li.textContent = comment.text || "";
+            commentList.appendChild(li);
+        });
+
+    } catch (error) {
+        console.error("Error loading comments:", error);
+
+        commentList.innerHTML =
+            "<li>Failed to load comments. Please try again.</li>";
+    }
+}
+
+
+// Submit a comment
+async function submitComment() {
+    const commentInput = document.getElementById("commentText");
+    const submitBtn = document.getElementById("submitBtn");
+
+    if (!commentInput || !submitBtn) return;
+
+    const text = commentInput.value.trim();
+
+    if (!text) {
+        alert("Please enter a comment!");
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+
+    try {
+        const response = await fetch(`${BACKEND_URL}/api/comments`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ text })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Failed to submit comment");
+        }
+
+        commentInput.value = "";
+        alert("Comment submitted successfully!");
+
+        await loadComments();
+
+    } catch (error) {
+        console.error("Comment submission error:", error);
+        alert(error.message);
+
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Post Feedback";
+    }
+}
+
+
+// Initialize
+document.addEventListener("DOMContentLoaded", () => {
+
+    const submitBtn = document.getElementById("submitBtn");
+
+    if (submitBtn) {
+        submitBtn.addEventListener("click", submitComment);
+    }
+
+    loadComments();
 });
-
-// ✅ Fixed API Route to Get All Comments
-app.get("/api/comments", async (req, res) => {
-  try {
-    const comments = await Comment.find(); // Fixed `CommentModel` to `Comment`
-    res.json(comments);
-  } catch (error) {
-    console.error("❌ Error fetching comments:", error);
-    res.status(500).json({ error: "Internal Server Error" });
-  }
-});
-
-// Start the server
-const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
-
