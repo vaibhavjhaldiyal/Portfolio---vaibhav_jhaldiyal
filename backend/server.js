@@ -8,8 +8,11 @@ const Comment = require("./models/Comment");
 const app = express();
 app.use(express.json());
 
-// Configure CORS (Restrict in Production)
-app.use(cors({ origin: "http://127.0.0.1:5500" }));
+const FRONTEND_URL = process.env.FRONTEND_URL?.replace(/\/$/, "");
+
+app.use(cors({
+    origin: FRONTEND_URL
+}));
 
 // Debugging: Check if MONGO_URI is loaded
 console.log("🔍 MONGO_URI:", process.env.MONGO_URI);
