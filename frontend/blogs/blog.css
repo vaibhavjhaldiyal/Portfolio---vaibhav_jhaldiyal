@@ -1,0 +1,128 @@
+
+.blog-page {
+    background: #f8f9fa;
+    color: #303344;
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.8;
+}
+
+.blog-hero {
+    background: linear-gradient(135deg, #2A2F4F, #655C91);
+    color: white;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.blog-hero-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.blog-hero h1 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.25;
+}
+
+.blog-hero p {
+    color: #eee;
+    font-size: 1.1rem;
+}
+
+.blog-meta {
+    color: #E5BEEC;
+    font-size: 0.9rem;
+    margin-top: 20px;
+}
+
+.blog-article {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.blog-article h2 {
+    color: #2A2F4F;
+    margin-top: 40px;
+    margin-bottom: 12px;
+}
+
+.blog-article h3 {
+    color: #655C91;
+    margin-top: 25px;
+}
+
+.blog-article p {
+    color: #555;
+    margin-bottom: 18px;
+}
+
+.blog-visual {
+    background: #f1eff8;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.blog-visual .visual-items {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.visual-box {
+    background: white;
+    border: 1px solid #ddd5ed;
+    border-radius: 10px;
+    padding: 15px;
+    min-width: 110px;
+    color: #2A2F4F;
+    font-weight: 600;
+}
+
+.visual-box span {
+    display: block;
+    font-size: 2rem;
+}
+
+.visual-arrow {
+    color: #917FB3;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.blog-note {
+    background: #f5f0fa;
+    border-left: 4px solid #917FB3;
+    padding: 18px;
+    margin: 25px 0;
+    border-radius: 5px;
+}
+
+.blog-back {
+    display: inline-block;
+    color: #917FB3;
+    font-weight: 600;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.blog-back:hover {
+    color: #2A2F4F;
+}
+
+@media (max-width: 768px) {
+    .blog-article {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+
+    .blog-hero {
+        padding: 55px 20px;
+    }
+}

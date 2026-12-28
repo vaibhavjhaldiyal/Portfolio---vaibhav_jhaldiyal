@@ -1,35 +1,20 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-require("dotenv").config(); // Load environment variables
+require("dotenv").config(); // Ensure .env is loaded
 
 const Comment = require("./models/Comment");
 
 const app = express();
 app.use(express.json());
 
-// ✅ Fix CORS (Remove trailing slash from URL)
-const allowedOrigins = [
-  "https://portfolio-vaibhav-jhaldiyal.onrender.com",
-  "http://localhost:3000"
-];
+// Configure CORS (Restrict in Production)
+app.use(cors({ origin: "http://127.0.0.1:5500" }));
 
-app.use(cors({ 
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS"));
-    }
-  },
-  credentials: true
-}));
-
-console.log("✅ Allowed Origins:", allowedOrigins);
-
-// ✅ Fix MongoDB Connection (Remove Deprecated Options)
+// Debugging: Check if MONGO_URI is loaded
 console.log("🔍 MONGO_URI:", process.env.MONGO_URI);
 
+// Connect to MongoDB
 mongoose
   .connect(process.env.MONGO_URI)
   .then(() => console.log("✅ MongoDB Connected"))
@@ -43,6 +28,7 @@ app.post("/api/comments", async (req, res) => {
   try {
     const { text } = req.body;
 
+    // Validate text input
     if (!text || text.trim() === "") {
       return res.status(400).json({ error: "Comment text cannot be empty." });
     }
@@ -57,10 +43,10 @@ app.post("/api/comments", async (req, res) => {
   }
 });
 
-// API Route to Get All Comments
+// ✅ Fixed API Route to Get All Comments
 app.get("/api/comments", async (req, res) => {
   try {
-    const comments = await Comment.find();
+    const comments = await Comment.find(); // Fixed `CommentModel` to `Comment`
     res.json(comments);
   } catch (error) {
     console.error("❌ Error fetching comments:", error);
@@ -68,6 +54,7 @@ app.get("/api/comments", async (req, res) => {
   }
 });
 
-// Start Server
+// Start the server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+

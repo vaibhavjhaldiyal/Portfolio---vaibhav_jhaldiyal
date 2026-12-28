@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>System Design for Beginners | Vaibhav Jhaldiyal</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="blog.css">
+</head>
+
+<body class="blog-page">
+
+<header class="blog-hero">
+    <div class="blog-hero-content">
+
+        <a href="../index.html"
+           style="color:#E5BEEC; text-decoration:none;">
+            <i class="fas fa-arrow-left"></i> Back to Portfolio
+        </a>
+
+        <p class="blog-meta">SYSTEM DESIGN · BEGINNER SERIES</p>
+
+        <h1>
+            System Design for Beginners:
+            What If Building a Scalable System Was Like Running a Shop?
+        </h1>
+
+        <p>
+            Understanding clients, servers, load balancers and scaling
+            through something we see in everyday life.
+        </p>
+
+        <div class="blog-meta">
+            By Vaibhav Jhaldiyal &nbsp; | &nbsp; 8 min read
+        </div>
+
+    </div>
+</header>
+
+
+<main class="blog-article">
+
+    <a class="blog-back" href="../index.html#blogs">
+        <i class="fas fa-arrow-left"></i> Back to Engineering Journal
+    </a>
+
+    <p>
+        Have you ever wondered how applications like Instagram,
+        YouTube or Amazon handle millions of users at the same time?
+    </p>
+
+    <p>
+        What happens when thousands of people visit a website
+        together? How does the application manage all those requests
+        without becoming slow or crashing?
+    </p>
+
+    <p>
+        This is where <strong>System Design</strong> comes into the picture.
+    </p>
+
+    <p>
+        When I started learning system design, I realised that
+        understanding these concepts becomes much easier when we
+        connect them with something familiar.
+    </p>
+
+    <p>
+        So, let's imagine we are building a shop.
+        Not just any shop, but a shop that suddenly becomes popular
+        and starts receiving hundreds or thousands of customers.
+    </p>
+
+    <div class="blog-visual">
+        <div style="font-size:4rem;">🏪</div>
+        <h3 style="margin-top:5px;">Our Little Shop</h3>
+        <p>
+            Customers arrive, place orders, chefs prepare food
+            and the shop tries to serve everyone efficiently.
+        </p>
+    </div>
+
+
+    <h2>1. Customer = Client</h2>
+
+    <p>
+        Every shop has customers. They visit, ask for something
+        and expect the shop to fulfil their requests.
+    </p>
+
+    <p>
+        In software, the customer is similar to a <strong>client</strong>.
+        A client could be your browser, mobile application or another
+        system sending a request to your application.
+    </p>
+
+    <div class="blog-visual">
+        <div class="visual-items">
+            <div class="visual-box">
+                <span>🧑</span>
+                Customer
+            </div>
+
+            <div class="visual-arrow">→</div>
+
+            <div class="visual-box">
+                <span>💻</span>
+                Client Request
+            </div>
+        </div>
+    </div>
+
+    <p>
+        For example, when you click the Login button on a website,
+        your browser sends a request to the backend.
+    </p>
+
+
+    <h2>2. Waiter = Load Balancer</h2>
+
+    <p>
+        Now imagine our shop has several chefs.
+        Customers shouldn't have to figure out which chef is free.
+        That's the waiter's job.
+    </p>
+
+    <p>
+        The waiter receives the order and directs it to an available
+        chef instead of sending every customer to the same person.
+    </p>
+
+    <p>
+        In system design, this is similar to a
+        <strong>Load Balancer</strong>.
+    </p>
+
+    <div class="blog-visual">
+        <div class="visual-items">
+            <div class="visual-box">
+                <span>🧑</span>
+                Customer
+            </div>
+
+            <div class="visual-arrow">→</div>
+
+            <div class="visual-box">
+                <span>🧑‍💼</span>
+                Waiter
+                <br>
+                <small>Load Balancer</small>
+            </div>
+
+            <div class="visual-arrow">→</div>
+
+            <div class="visual-box">
+                <span>👨‍🍳</span>
+                Chef
+                <br>
+                <small>Server</small>
+            </div>
+        </div>
+    </div>
+
+    <p>
+        A load balancer distributes incoming requests across
+        multiple servers to avoid overloading a single server.
+    </p>
+
+    <div class="blog-note">
+        <strong>Key takeaway:</strong>
+        A load balancer helps distribute traffic and improves
+        availability and performance. It doesn't make an overloaded
+        server magically faster.
+    </div>
+
+
+    <h2>3. Chef = Server</h2>
+
+    <p>
+        The chef is responsible for actually preparing the food.
+        Taking an order is not enough. Someone has to process it.
+    </p>
+
+    <p>
+        Similarly, a server processes incoming requests, executes
+        the required logic and sends responses back to the client.
+    </p>
+
+    <p>
+        Think about logging into an application:
+    </p>
+
+    <ul>
+        <li>The client sends your login credentials.</li>
+        <li>The server processes the login request.</li>
+        <li>The server checks the relevant user information.</li>
+        <li>A response is sent back to the client.</li>
+    </ul>
+
+
+    <h2>4. Vertical Scaling = Making Your Shop Bigger</h2>
+
+    <p>
+        Now imagine our shop is becoming popular.
+        More customers are arriving, and our existing kitchen
+        is struggling to handle the demand.
+    </p>
+
+    <p>
+        One solution is to make the existing shop bigger.
+        We can get a larger kitchen, better equipment and
+        more powerful machinery.
+    </p>
+
+    <p>
+        This is called <strong>Vertical Scaling</strong>.
+    </p>
+
+    <div class="blog-visual">
+        <h3>Vertical Scaling</h3>
+
+        <div class="visual-items">
+            <div class="visual-box">
+                <span>🏪</span>
+                Small Shop
+            </div>
+
+            <div class="visual-arrow">→</div>
+
+            <div class="visual-box">
+                <span>🏬</span>
+                Bigger Shop
+            </div>
+        </div>
+
+        <p>
+            Increasing the resources of an existing server.
+        </p>
+    </div>
+
+    <p>
+        In software, this means increasing the CPU, RAM or other
+        resources of an existing server.
+    </p>
+
+    <p>
+        It's simple to understand, but there is a limitation:
+        eventually, we reach the maximum capacity of the machine.
+    </p>
+
+
+    <h2>5. Horizontal Scaling = Opening More Shop Branches</h2>
+
+    <p>
+        What if making our existing shop bigger is not enough?
+        We could open more branches in different locations.
+    </p>
+
+    <p>
+        Instead of depending on one large shop, we now have
+        multiple shops serving customers.
+    </p>
+
+    <p>
+        This is called <strong>Horizontal Scaling</strong>.
+    </p>
+
+    <div class="blog-visual">
+        <h3>Horizontal Scaling</h3>
+
+        <div class="visual-items">
+            <div class="visual-box">
+                <span>🏪</span>
+                Branch 1
+            </div>
+
+            <div class="visual-box">
+                <span>🏪</span>
+                Branch 2
+            </div>
+
+            <div class="visual-box">
+                <span>🏪</span>
+                Branch 3
+            </div>
+        </div>
+
+        <p>
+            Adding more servers to handle incoming traffic.
+        </p>
+    </div>
+
+    <p>
+        In software, instead of increasing the power of one server,
+        we add more servers and distribute incoming requests
+        between them using a load balancer.
+    </p>
+
+    <div class="blog-note">
+        <strong>Remember:</strong>
+        Vertical scaling means making one machine more powerful.
+        Horizontal scaling means adding more machines.
+    </div>
+
+
+    <h2>6. Database = Shop's Records and Inventory</h2>
+
+    <p>
+        A shop needs to remember its customers, orders, available
+        ingredients and sales records.
+    </p>
+
+    <p>
+        Without these records, running the shop would become
+        extremely difficult.
+    </p>
+
+    <p>
+        In software, a database stores information such as user
+        details, products, orders and transaction records.
+    </p>
+
+    <div class="blog-visual">
+        <div class="visual-items">
+            <div class="visual-box">
+                <span>🏪</span>
+                Shop
+            </div>
+
+            <div class="visual-arrow">→</div>
+
+            <div class="visual-box">
+                <span>🗄️</span>
+                Database
+            </div>
+        </div>
+    </div>
+
+
+    <h2>7. Cache = Keeping Frequently Used Ingredients Ready</h2>
+
+    <p>
+        Imagine customers frequently order the same dishes.
+        Wouldn't it be convenient if the chef could keep some
+        commonly used ingredients ready instead of fetching
+        everything from storage every single time?
+    </p>
+
+    <p>
+        That's the basic idea behind caching.
+    </p>
+
+    <p>
+        A cache stores frequently accessed data so that future
+        requests can be served faster without repeatedly
+        accessing the main database.
+    </p>
+
+    <p>
+        Technologies like Redis are commonly used for caching.
+    </p>
+
+
+    <h2>8. Queue = Customers Waiting for Their Orders</h2>
+
+    <p>
+        What happens when too many customers arrive at once?
+        The kitchen cannot prepare every order immediately.
+    </p>
+
+    <p>
+        So, we maintain an order queue.
+        Orders wait until the kitchen is ready to process them.
+    </p>
+
+    <p>
+        In software, queues help manage tasks asynchronously
+        and smooth out sudden spikes in incoming work.
+    </p>
+
+    <p>
+        For example, sending emails, processing payments and
+        generating reports can involve background queues.
+    </p>
+
+
+    <h2>Putting Everything Together</h2>
+
+    <p>
+        Now let's connect everything we have learned.
+        Our simple shop has become a system capable of handling
+        a much larger number of customers.
+    </p>
+
+    <div class="blog-visual">
+        <div class="visual-items">
+            <div class="visual-box">
+                <span>🧑</span>
+                Customer
+            </div>
+
+            <div class="visual-arrow">→</div>
+
+            <div class="visual-box">
+                <span>🧑‍💼</span>
+                Load Balancer
+            </div>
+        </div>
+
+        <div class="visual-arrow">↓</div>
+
+        <div class="visual-items">
+            <div class="visual-box">
+                <span>👨‍🍳</span>
+                Server 1
+            </div>
+
+            <div class="visual-box">
+                <span>👨‍🍳</span>
+                Server 2
+            </div>
+
+            <div class="visual-box">
+                <span>👨‍🍳</span>
+                Server 3
+            </div>
+        </div>
+
+        <div class="visual-arrow">↓</div>
+
+        <div class="visual-items">
+            <div class="visual-box">
+                <span>⚡</span>
+                Cache
+            </div>
+
+            <div class="visual-box">
+                <span>🗄️</span>
+                Database
+            </div>
+
+            <div class="visual-box">
+                <span>📋</span>
+                Queue
+            </div>
+        </div>
+    </div>
+
+
+    <h2>Final Thoughts</h2>
+
+    <p>
+        System design initially looks like a complicated subject
+        filled with unfamiliar terms and architectures.
+    </p>
+
+    <p>
+        But when we break these concepts down and connect them
+        with everyday situations, they become much easier to
+        understand.
+    </p>
+
+    <p>
+        A customer sends a request, a load balancer distributes it,
+        a server processes it, a database stores information
+        and caching helps make things faster.
+    </p>
+
+    <p>
+        This is just the beginning of understanding how scalable
+        systems work.
+    </p>
+
+    <p>
+        I'm currently learning system design and will continue
+        sharing my understanding, concepts and practical
+        implementations as I progress.
+    </p>
+
+    <div class="blog-note">
+        <strong>Learning in public.</strong>
+        One concept, one problem and one system at a time.
+    </div>
+
+    <p style="margin-top:35px; text-align:center;">
+        <a class="blog-back" href="../index.html#blogs">
+            ← More from my Engineering Journal
+        </a>
+    </p>
+
+</main>
+
+</body>
+</html>
